@@ -1,0 +1,18 @@
+{
+  "name": "tcf-canada-training",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline TCF Canada reading and listening practice exams (80 tests, 3,120 questions).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 8765 --directory tcf",
+    "test": "npm run test:data && npm run test:e2e",
+    "test:data": "node tests/data.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "screenshots": "node tests/e2e.mjs --screenshots"
+  }
+}

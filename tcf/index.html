@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>TCF Canada — Examens</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="80 examens blancs hors ligne de compréhension écrite et orale pour le TCF Canada.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body class="home-page">
+
+  <div id="view-home">
+    <header class="home-header">
+      <h1 class="home-title">Préparation TCF Canada</h1>
+      <p class="subtitle">Entraînez-vous dans les conditions réelles de l'examen</p>
+
+      <div class="stats-bar" aria-live="polite">
+        <div class="stat-item">
+          <div class="stat-num" id="stat-done">0</div>
+          <div class="stat-lbl">Terminés</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="stat-avg">—</div>
+          <div class="stat-lbl">Score moyen</div>
+        </div>
+      </div>
+
+      <button type="button" class="reset-progress hidden" id="btn-reset-progress">
+        Réinitialiser la progression
+      </button>
+    </header>
+
+    <main class="home-main">
+      <div class="tab-switcher">
+        <button class="tab-btn active" id="tab-ecrite" type="button" onclick="App.switchTab('ecrite')" aria-pressed="true">
+          Compréhension Écrite
+        </button>
+        <button class="tab-btn" id="tab-orale" type="button" onclick="App.switchTab('orale')" aria-pressed="false">
+          Compréhension Orale
+        </button>
+      </div>
+
+      <!-- Section Écrite -->
+      <section id="sec-ecrite" class="test-section active">
+        <div class="section-hdr">
+          <h2>Tests de Compréhension Écrite</h2>
+          <span class="sec-note" id="note-ecrite">0/40 complétés</span>
+        </div>
+        <div class="tests-grid" id="grid-ecrite" role="group" aria-label="Tests de compréhension écrite"></div>
+      </section>
+
+      <!-- Section Orale -->
+      <section id="sec-orale" class="test-section">
+        <div class="section-hdr">
+          <h2>Tests de Compréhension Orale</h2>
+          <span class="sec-note" id="note-orale">0/40 complétés</span>
+        </div>
+        <div class="tests-grid" id="grid-orale" role="group" aria-label="Tests de compréhension orale"></div>
+      </section>
+    </main>
+  </div>
+
+  <noscript>
+    <p style="max-width:640px;margin:24px auto;padding:0 20px;font-family:system-ui,sans-serif;">
+      Cette application nécessite JavaScript pour afficher les tests.
+    </p>
+  </noscript>
+
+  <script src="data.js?v=11"></script>
+  <script src="app.js?v=11"></script>
+</body>
+</html>

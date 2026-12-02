@@ -1,0 +1,19 @@
+# Normalise text files
+* text=auto eol=lf
+
+# Media is binary and must never be converted
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.gif  binary
+*.mp3  binary
+*.wav  binary
+*.ogg  binary
+*.m4a  binary
+
+# Optional: track the 2.1 GB media folder with Git LFS.
+# Uncomment the lines below (and run `git lfs install`) before the first commit
+# if you plan to publish the media alongside the code.
+#
+# tcf/media/** filter=lfs diff=lfs merge=lfs -text

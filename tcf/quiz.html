@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entraînement hors ligne au TCF Canada : compréhension écrite et compréhension orale.">
+  <meta name="theme-color" content="#2563eb">
+  <title>TCF Canada — Quiz</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=11">
+</head>
+
+<body class="quiz-page">
+
+  <!-- Loading screen -->
+  <div id="view-loading" class="quiz-layout">
+    <div style="margin:auto; text-align:center; color:var(--text-muted);">Chargement du test...</div>
+  </div>
+
+  <!-- Mode selection screen -->
+  <div id="view-mode-select" class="hidden">
+    <header class="quiz-hdr">
+      <a href="index.html" class="q-back-btn">‹ Accueil</a>
+      <span class="q-title">Sélection du mode</span>
+    </header>
+    <div class="mode-wrap">
+      <div class="mode-hdr">
+        <h2>Choisissez votre mode</h2>
+        <p>Souhaitez-vous vous entraîner ou passer un test en conditions réelles ?</p>
+        <p class="mode-meta" id="mode-meta"></p>
+      </div>
+      <div class="mode-cards">
+        <div class="mode-card" onclick="window.startQuiz('exam')" tabindex="0" role="button" aria-label="Mode Examen">
+          <div class="mode-icon" aria-hidden="true">⏱</div>
+          <h3>Mode Examen</h3>
+          <p>Aucun retour immédiat. Vous verrez vos résultats et corrections uniquement à la fin du test.</p>
+        </div>
+        <div class="mode-card" onclick="window.startQuiz('train')" tabindex="0" role="button" aria-label="Mode Entraînement">
+          <div class="mode-icon" aria-hidden="true">📖</div>
+          <h3>Mode Entraînement</h3>
+          <p>Correction immédiate. À chaque question, découvrez la bonne réponse et l'explication après votre choix.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz view -->
+  <div id="view-quiz" class="hidden quiz-layout">
+
+    <!-- Sidebar -->
+    <aside class="q-sidebar">
+      <div class="q-sidebar-hdr">
+        <div class="q-timer" id="quiz-timer" role="timer" aria-label="Temps restant">⏱ 60:00</div>
+      </div>
+      <nav class="q-nav-bar" aria-label="Navigation des questions">
+        <div class="q-pills" id="q-pills"></div>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <div class="quiz-main-area">
+      <header class="quiz-hdr">
+        <button class="q-back-btn" id="btn-quit" type="button">‹ Quitter</button>
+        <span class="q-title" id="quiz-title"></span>
+      </header>
+
+      <main class="q-body" id="q-body">
+        <!-- Rendered by quiz.js -->
+      </main>
+
+      <footer class="q-footer">
+        <button class="nav-btn" id="btn-prev" type="button" aria-label="Question précédente">‹ Préc.</button>
+        <div class="q-prog-wrap">
+          <div class="q-prog-bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="39" id="q-prog-bar">
+            <div class="q-prog-fill" id="q-prog-fill"></div>
+          </div>
+          <div class="q-prog-meta">
+            <div class="q-prog-txt" id="q-prog-txt">0 / 39 répondues</div>
+            <div class="q-prog-hint" aria-hidden="true">← → · 1–4</div>
+          </div>
+        </div>
+        <button class="nav-btn" id="btn-next" type="button" aria-label="Question suivante">Suiv. ›</button>
+        <button class="nav-btn primary hidden" id="btn-finish" type="button">Terminer ✓</button>
+      </footer>
+    </div>
+
+  </div>
+
+  <!-- Results view -->
+  <div id="view-results" class="hidden">
+    <header class="quiz-hdr">
+      <a href="index.html" class="q-back-btn" id="results-back">‹ Accueil</a>
+      <span class="q-title" id="results-title"></span>
+    </header>
+
+    <div class="results-wrap">
+      <div class="res-hdr">
+        <h2 id="res-heading">Résultats</h2>
+        <p id="res-sub"></p>
+      </div>
+
+      <div class="score-card">
+        <div class="score-stats" id="score-stats"></div>
+        <div class="score-bar-section">
+          <div class="score-bar-hdr">
+            <span>Score global</span>
+            <span id="score-pct-lbl">0%</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" id="score-bar-fill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-actions">
+        <button class="res-btn primary" id="btn-retry" type="button">Recommencer ce test</button>
+        <a href="index.html" class="res-btn secondary">Retour à l'accueil</a>
+      </div>
+
+      <div class="review-sec">
+        <h3>Révision détaillée (39 questions)</h3>
+        <div id="review-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm dialog -->
+  <div class="confirm-overlay hidden" id="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="cf-title" aria-describedby="cf-msg">
+    <div class="confirm-box">
+      <h3 id="cf-title"></h3>
+      <p id="cf-msg"></p>
+      <div class="confirm-btns">
+        <button class="cf-btn cancel" id="cf-cancel" type="button">Annuler</button>
+        <button class="cf-btn ok" id="cf-ok" type="button">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js?v=11"></script>
+  <script src="quiz.js?v=11"></script>
+
+</body>
+
+</html>

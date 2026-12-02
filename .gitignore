@@ -1,0 +1,16 @@
+# macOS / Windows noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies and local tooling
+node_modules/
+.env
+.env.*
+
+# Source archive (2.1 GB) — keep it out of the repository
+*.zip
+
+# Logs and temporary files
+*.log
+tmp/
