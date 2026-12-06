@@ -19,8 +19,33 @@ installation.
 
 ---
 
+## What this is and why it exists
+
+TCF Canada candidates need repeated, timed practice in the two comprehension
+sections, but official material is limited, and most online quizzes are
+fragmented, ad-supported or require an account. This project packages a
+complete practice bank into one offline app so that you can:
+
+- **sit a full test under exam conditions** — 39 questions, A1 → C2, with the
+  real section duration (60 minutes reading, 35 minutes listening) and no
+  feedback until the end;
+- **train with instant correction** — the correct answer, your answer and the
+  explanation appear immediately, so a mistake becomes a lesson;
+- **find your weak level** — every result reports the CEFR level where you
+  earned the smallest share of points;
+- **practise anywhere** — on a laptop, tablet or phone, with no internet, no
+  account and no installation;
+- **study the same content as often as you like** — results are stored locally
+  and the full review stays available after each attempt.
+
+It is a study aid for reading and listening comprehension, not an official TCF
+simulator, and it does not produce an official score.
+
+---
+
 ## Contents
 
+- [What this is and why it exists](#what-this-is-and-why-it-exists)
 - [Features](#features)
 - [Quick start](#quick-start)
 - [Screenshots](#screenshots)
@@ -62,7 +87,7 @@ installation.
 ### Option A — local server (recommended)
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Abdennourbd/Tcf-Exam-Training.git
 cd Tcf-Exam-Training
 npm start                 # http://127.0.0.1:8765
 ```
@@ -94,48 +119,82 @@ use Option A.
 
 ## Screenshots
 
-### Pick a test, then a mode
+Every image below is a real capture from the app: desktop at 1440 × 1000,
+phone at 390 × 844.
 
-<img src="docs/screenshots/02-mode-selection.png" alt="Mode selection screen with Examen and Entraînement cards" width="720">
+### Home — pick one of the 80 tests
+
+<img src="docs/screenshots/01-home.png" alt="Home screen with the written and oral test grids, completed-test badges and average score" width="860">
+
+Tests are grouped into **Compréhension Écrite** and **Compréhension Orale**
+tabs, ordered by test number. Finished tests turn green, show a ✓ and their
+latest score; **Terminés** and **Score moyen** track overall progress.
+
+### Choose a mode
+
+<img src="docs/screenshots/02-mode-selection.png" alt="Mode selection screen showing Examen and Entraînement cards with question count and duration" width="760">
+
+**Mode Examen** hides all feedback until the end. **Mode Entraînement**
+corrects each answer immediately and shows the explanation.
 
 ### Answer a written question
 
-<img src="docs/screenshots/03-written-question.png" alt="Written comprehension question with a document image and four options" width="820">
+<img src="docs/screenshots/03-written-question.png" alt="Written comprehension question with a document image, four options, level badge, points and timer" width="860">
+
+The document, the question, the CEFR level, the point value and the countdown
+are on one screen. The 39 pills on the left show answered questions and let you
+jump anywhere; the footer tracks progress.
 
 ### Get instant correction in training mode
 
-<img src="docs/screenshots/04-written-feedback.png" alt="Training mode showing the correct answer in green and the wrong choice in red" width="820">
+<img src="docs/screenshots/04-written-feedback.png" alt="Training mode showing the correct option in green, the wrong choice in red and an explanation" width="860">
 
-### Listen to oral questions
+The correct option turns green, a wrong choice turns red and is labelled
+*(votre réponse)*, and the explanation appears below. The choices lock after
+answering.
 
-<img src="docs/screenshots/06-oral-question.png" alt="Oral comprehension question with audio player and four options" width="820">
+### Listen to an oral question
 
-<details>
-<summary>More screenshots — passage fallback, results, review, timeout and mobile</summary>
+<img src="docs/screenshots/06-oral-question.png" alt="Oral comprehension question with an audio player and four text options" width="860">
 
-<br>
+Oral tests play a local audio clip. Picture-based questions also show an
+image; audio-only questions use large **A/B/C/D** buttons.
 
-**Missing document image → readable text passage**
+### Graceful fallback when a source image is missing
 
-<img src="docs/screenshots/05-missing-image-fallback.png" alt="A written question whose image is missing, showing the passage text instead" width="820">
+<img src="docs/screenshots/05-missing-image-fallback.png" alt="A written question whose document image is missing, showing its text passage instead" width="860">
 
-**Results with weighted score and weakest level**
+Thirteen written documents are absent from the source data. Instead of a blank
+panel, the question shows its readable text passage.
 
-<img src="docs/screenshots/07-results.png" alt="Results screen with 39/39, 699/699, 100% and review list" width="820">
+### Results and full review
 
-**Expandable review of all 39 questions**
+<img src="docs/screenshots/07-results.png" alt="Results screen with 39 of 39 correct, 699 of 699 points, 100 percent, weakest level and actions" width="860">
 
-<img src="docs/screenshots/08-review.png" alt="Detailed review showing correct option and explanation" width="820">
+The result reports correct answers out of 39, weighted points out of 699, the
+percentage and the weakest CEFR level. **Révision détaillée** opens every
+question.
 
-**Time runs out → the test is submitted automatically**
+<img src="docs/screenshots/08-review.png" alt="Expandable review rows showing the correct option, your answer and the explanation" width="860">
 
-<img src="docs/screenshots/09-timeout-results.png" alt="Results screen after the timer reached zero" width="820">
+Each review row expands to show the correct option, your answer, the
+explanation and the source question.
 
-| Mobile home | Mobile quiz | Mobile results |
+### Time runs out — submitted automatically
+
+<img src="docs/screenshots/09-timeout-results.png" alt="Results screen after the countdown reached zero, with an automatic-submission message" width="860">
+
+At `00:00` the attempt is submitted and saved exactly once, even if a
+confirmation dialog was open.
+
+### On a phone
+
+| Home | Quiz | Results |
 |---|---|---|
-| <img src="docs/screenshots/10-mobile-home.png" alt="Mobile home" width="220"> | <img src="docs/screenshots/11-mobile-quiz.png" alt="Mobile quiz" width="220"> | <img src="docs/screenshots/12-mobile-results.png" alt="Mobile results" width="220"> |
+| <img src="docs/screenshots/10-mobile-home.png" alt="Mobile home screen" width="240"> | <img src="docs/screenshots/11-mobile-quiz.png" alt="Mobile quiz screen with stacked layout" width="240"> | <img src="docs/screenshots/12-mobile-results.png" alt="Mobile results screen without horizontal overflow" width="240"> |
 
-</details>
+At 390 px the quiz stacks into a single column, the sidebar becomes a
+horizontal strip, and the results wrap to the viewport.
 
 ---
 
@@ -476,7 +535,7 @@ Covered:
 
 ## Verification
 
-Last run: **2026-12-02**, Chromium 158 (Chrome for Testing), Linux.
+Last run: **2026-12-03**, Chromium 158 (Chrome for Testing), Linux.
 
 ```
 npm run test:data   →  OK, 0 failures (8 warnings: known missing media,
@@ -484,6 +543,12 @@ npm run test:data   →  OK, 0 failures (8 warnings: known missing media,
 npm run test:e2e    →  36/36 passed
 BASE_URL=file:///…  →  36/36 passed
 ```
+
+The published repository was also verified from a **fresh shallow clone** of
+`https://github.com/Abdennourbd/Tcf-Exam-Training`: all 3,203 media files were
+present, `tests/data.test.mjs` reported 0 failures and `tests/e2e.mjs` passed
+36/36. A sampled set of PNG, JPG, WebP, MP3, WAV and OGG files downloaded from
+`raw.githubusercontent.com` matched the local SHA-256 hashes byte for byte.
 
 The end-to-end suite was also run at 1440×1000 and 390×844, in both exam and
 training modes, with fresh and pre-populated `localStorage`.
@@ -535,34 +600,31 @@ build.
 
 ## Publishing this project
 
-The code is ready to publish; the dataset needs a rights and hosting decision.
+This project is published at
+**<https://github.com/Abdennourbd/Tcf-Exam-Training>** (public), including the
+full 2.1 GB media folder.
 
-1. **Check content rights.** The questions, images and audio appear to come from
+1. **Content rights.** The questions, images and audio appear to come from
    third-party preparation material (some images are watermarked). The MIT
-   licence covers the code only. Read [NOTICE.md](NOTICE.md) before making the
-   repository public. If you cannot redistribute the dataset, publish the code
+   licence covers the code only. Read [NOTICE.md](NOTICE.md) before
+   redistributing the dataset. If you cannot redistribute it, publish the code
    without `tcf/media/` and `tcf/data.js`, or replace them.
-2. **Initialise Git** (this folder is not a repository yet):
-
-   ```bash
-   git init
-   git add .
-   git status           # confirm the 2.1 GB zip is NOT staged
-   git commit -m "Initial commit: offline TCF Canada trainer"
-   ```
-
-3. **Handle the 2.1 GB media folder.** Options:
+2. **Media in Git.** The 3,203 media files were committed directly in four
+   batched commits (about 400–550 MiB each) to stay under GitHub's 2 GB push
+   limit. The original 2.1 GB `.zip` is excluded by `.gitignore` and is not
+   needed to run the app.
+3. **If you fork or re-publish**, choose how to host the media:
+   - **Commit it directly** like this repository, in several pushes.
    - **Git LFS** — run `git lfs install`, uncomment the LFS rule in
-     `.gitattributes`, then add the media. Note that free LFS quotas are smaller
-     than this dataset.
+     `.gitattributes`, then add the media. Free LFS quotas are smaller than
+     this dataset.
    - **Separate download** — keep media out of Git, publish it as a release or
      archive, and document the download step.
-   - **Split archive** — GitHub release assets are limited to 2 GB per file, and
-     the original zip is slightly larger; split it or use an external host.
-4. **Push** and enable the included CI workflow. The browser job uses
-   `browser-actions/setup-chrome` and needs no secrets.
-5. **Add repository metadata**: description, topics (`tcf`, `french`, `quiz`,
-   `offline`, `vanilla-js`), and a screenshot as social preview.
+4. **CI** is already configured in `.github/workflows/ci.yml`; it runs the
+   dataset checks and the 36 browser checks on every push and pull request. No
+   secrets are required.
+5. **Repository metadata**: add topics (`tcf`, `french`, `quiz`, `offline`,
+   `vanilla-js`) and use a screenshot as the social preview.
 
 ---
 
