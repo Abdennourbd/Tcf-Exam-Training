@@ -7,6 +7,7 @@ desktop.ini
 node_modules/
 .env
 .env.*
+.serena/
 
 # Source archive (2.1 GB) — keep it out of the repository
 *.zip
