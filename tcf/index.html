@@ -1,38 +1,49 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="home-doc">
 <head>
   <meta charset="UTF-8">
   <title>TCF Canada — Examens</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="80 examens blancs hors ligne de compréhension écrite et orale pour le TCF Canada.">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#eef0ea">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body class="home-page">
 
   <div id="view-home">
-    <header class="home-header">
-      <h1 class="home-title">Préparation TCF Canada</h1>
-      <p class="subtitle">Entraînez-vous dans les conditions réelles de l'examen</p>
+    <header class="masthead">
+      <a class="brand" href="index.html" aria-label="TCF Canada — Accueil">
+        <span class="brand-mark">TCF</span>
+        <span class="brand-name">Canada<span class="brand-sub">Préparation à l'examen</span></span>
+      </a>
 
-      <div class="stats-bar" aria-live="polite">
-        <div class="stat-item">
-          <div class="stat-num" id="stat-done">0</div>
-          <div class="stat-lbl">Terminés</div>
+      <div class="masthead-meta" aria-live="polite">
+        <div class="masthead-stat">
+          <span class="num" id="stat-done">0</span>
+          <span class="lbl">terminés</span>
         </div>
-        <div class="stat-item">
-          <div class="stat-num" id="stat-avg">—</div>
-          <div class="stat-lbl">Score moyen</div>
+        <div class="masthead-stat">
+          <span class="num" id="stat-avg">—</span>
+          <span class="lbl">score moyen</span>
         </div>
+        <button type="button" class="reset-progress hidden" id="btn-reset-progress">
+          Réinitialiser
+        </button>
       </div>
-
-      <button type="button" class="reset-progress hidden" id="btn-reset-progress">
-        Réinitialiser la progression
-      </button>
     </header>
 
     <main class="home-main">
+      <section class="intro">
+        <h1>Préparation TCF Canada</h1>
+        <p class="subtitle">
+          Quatre-vingts examens blancs pour les deux épreuves de compréhension.
+          Choisissez un test, puis passez-le au chronomètre ou corrigez chaque
+          réponse au fur et à mesure.
+        </p>
+        <p class="intro-meta">80 examens <span aria-hidden="true">·</span> 3 120 questions <span aria-hidden="true">·</span> A1 → C2</p>
+      </section>
+
       <div class="tab-switcher">
         <button class="tab-btn active" id="tab-ecrite" type="button" onclick="App.switchTab('ecrite')" aria-pressed="true">
           Compréhension Écrite
@@ -45,7 +56,7 @@
       <!-- Section Écrite -->
       <section id="sec-ecrite" class="test-section active">
         <div class="section-hdr">
-          <h2>Tests de Compréhension Écrite</h2>
+          <h2>Tests de compréhension écrite</h2>
           <span class="sec-note" id="note-ecrite">0/40 complétés</span>
         </div>
         <div class="tests-grid" id="grid-ecrite" role="group" aria-label="Tests de compréhension écrite"></div>
@@ -54,12 +65,17 @@
       <!-- Section Orale -->
       <section id="sec-orale" class="test-section">
         <div class="section-hdr">
-          <h2>Tests de Compréhension Orale</h2>
+          <h2>Tests de compréhension orale</h2>
           <span class="sec-note" id="note-orale">0/40 complétés</span>
         </div>
         <div class="tests-grid" id="grid-orale" role="group" aria-label="Tests de compréhension orale"></div>
       </section>
     </main>
+
+    <footer class="home-footer">
+      <span>Application non officielle, sans affiliation avec France Éducation international.</span>
+      <span>Vos résultats restent dans ce navigateur.</span>
+    </footer>
   </div>
 
   <noscript>
@@ -68,7 +84,7 @@
     </p>
   </noscript>
 
-  <script src="data.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="data.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

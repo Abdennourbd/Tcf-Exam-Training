@@ -127,8 +127,16 @@ phone at 390 × 844.
 <img src="docs/screenshots/01-home.png" alt="Home screen with the written and oral test grids, completed-test badges and average score" width="860">
 
 Tests are grouped into **Compréhension Écrite** and **Compréhension Orale**
-tabs, ordered by test number. Finished tests turn green, show a ✓ and their
-latest score; **Terminés** and **Score moyen** track overall progress.
+tabs, ordered by test number. The page is built like an exam register: paper
+background, ink rules, serif numerals and one blue accent.
+
+### Home with saved progress
+
+<img src="docs/screenshots/13-home-progress.png" alt="Home screen with two completed tests marked in green and the masthead statistics filled in" width="860">
+
+Finished tests turn green, get a ✓ stamp and show their latest score; the
+masthead tracks **terminés** and the **score moyen**, and the reset control
+appears once there is something to reset.
 
 ### Choose a mode
 
@@ -202,14 +210,18 @@ horizontal strip, and the results wrap to the viewport.
 
 ### 1. Home (`index.html`)
 
-- Two statistics: **Terminés** (number of completed tests) and **Score moyen**
-  (average percentage across completed tests).
+The home page is an exam register: a masthead with the two running
+statistics, a short introduction, and the 80 tests listed as numbered slips.
+
+- Masthead statistics: **terminés** (number of completed tests) and **score
+  moyen** (average percentage across completed tests).
 - Tabs switch between **Compréhension Écrite** and **Compréhension Orale**.
-- 40 cards per section, ordered by real test number. Each card is a link, so
-  middle-click and *Open in new tab* work.
-- A completed test turns green, gets a ✓, and shows its latest score, e.g.
-  `31/39 · 86%`.
-- **Réinitialiser la progression** appears as soon as at least one test is
+- 40 test slips per section, ordered by real test number. Each slip is a real
+  link, so middle-click and *Open in new tab* work, and shows the question
+  count under the number.
+- A completed test turns green, gets a ✓ stamp, and shows its latest score,
+  e.g. `31/39 · 86%`.
+- **Réinitialiser** appears in the masthead as soon as at least one test is
   finished. It asks for confirmation and clears all saved results.
 
 ### 2. Mode selection (`quiz.html?slug=…`)
@@ -362,8 +374,9 @@ and card badges on every load. The reset control removes the key and reloads.
 - `aria-pressed`, `aria-current`, `aria-valuenow` and live regions expose state;
   the confirmation dialog is a labelled modal.
 - `prefers-reduced-motion` disables animations.
-- Breakpoints: 600 px (type/spacing) and 760 px (quiz becomes a single column,
-  sidebar becomes a horizontal strip, results wrap to the viewport).
+- Breakpoints: 600 px (type/spacing), 700 px (home masthead, intro and test
+  register) and 760 px (quiz becomes a single column, sidebar becomes a
+  horizontal strip, results wrap to the viewport).
 
 ---
 
@@ -465,7 +478,7 @@ Tcf-Exam-Training/
 ├── CHANGELOG.md                what changed in 1.0.0
 ├── package.json                scripts, no dependencies
 ├── .github/workflows/ci.yml    dataset + browser checks
-├── docs/screenshots/           12 screenshots used by this README
+├── docs/screenshots/           13 screenshots used by this README
 ├── tests/
 │   ├── data.test.mjs           dataset and media integrity
 │   └── e2e.mjs                 36 real-browser checks
@@ -558,14 +571,12 @@ training modes, with fresh and pre-populated `localStorage`.
 ## Offline use and privacy
 
 - Tests, images and audio are local.
-- The only external request is the Google Fonts import at the top of
-  `styles.css`. Offline, the app falls back to `system-ui` and remains usable.
+- **Zero external requests.** The web font import was removed; the interface
+  uses the system sans stack plus a serif display face, so the app renders
+  identically offline and never contacts a font CDN.
 - No analytics, telemetry, backend, account or answer submission.
 - Progress never leaves the browser and can be cleared with the home-screen
   reset button.
-
-Remove the `@import` line in `styles.css` if you need a strictly zero-request
-build.
 
 ---
 

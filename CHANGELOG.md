@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased — 2026-12-07
+
+### Changed
+
+- **Home page redesigned.** The gradient hero, glass statistics pill and
+  floating rounded cards were replaced with an exam-register layout: paper
+  background, ink hairline rules, a serif masthead and numerals, one restrained
+  blue accent, and the 80 tests presented as numbered slips with their
+  question count. Tabs became underlined text tabs, the header statistics moved
+  into the masthead, and a footer states the unofficial status and that results
+  stay in the browser.
+- The Google Fonts import was removed. The app now uses the system sans stack
+  plus a serif display face, so it makes **zero external requests** and renders
+  identically offline.
+- All functional text is at least 11 px; the mobile test register drops to
+  three wider columns for comfortable tap targets.
+
+### Added
+
+- `docs/screenshots/13-home-progress.png` and a matching end-to-end capture
+  step, showing the home screen with saved results.
+
 ## 1.0.0 — 2026-12-02
 
 First cleaned-up, documented and tested release.

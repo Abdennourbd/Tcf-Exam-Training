@@ -479,6 +479,7 @@ try {
   check('home shows saved progress and reset control',
     Number(homeProgress.done) >= 2 && homeProgress.resetVisible && homeProgress.doneCards >= 2,
     JSON.stringify(homeProgress));
+  await screenshot('13-home-progress');
 
   await evaluate("window.confirm = () => true; document.getElementById('btn-reset-progress').click();");
   await sleep(1200);

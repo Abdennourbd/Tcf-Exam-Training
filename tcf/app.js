@@ -63,6 +63,7 @@ var App = (function () {
         (done ? '<div class="tc-check" aria-hidden="true">✓</div>' : '') +
         '<div class="tc-label">Test</div>' +
         '<div class="tc-num">' + num + '</div>' +
+        '<div class="tc-meta">' + (test.question_count || 39) + ' questions</div>' +
         scoreHtml;
 
       grid.appendChild(card);
